@@ -48,6 +48,9 @@ jobs:
           for snapshot in "${snapshots[@]}"; do
             id="$(basename "$snapshot" .json)"
             node scripts/create-winter-snapshot.mjs .work/releases "$id" "$snapshot"
+            mkdir -p ".work/releases/$id/music"
+            cp -f public/music/left-turn.mp3 ".work/releases/$id/music/left-turn.mp3"
+            test -s ".work/releases/$id/music/left-turn.mp3"
           done
           latest="$(find .work/releases -mindepth 1 -maxdepth 1 -type d -name 'R*' -printf '%f\n' | sort -V | tail -n 1)"
           test -n "$latest"
