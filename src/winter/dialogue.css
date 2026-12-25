@@ -1,0 +1,7 @@
+.dialogue-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.dialogue-hotspot{position:absolute;bottom:25%;width:18%;height:25%;pointer-events:auto;background:transparent;border-radius:50%}
+.dialogue-doria{left:29%}.dialogue-lubu{right:29%}
+.dialogue-bubble{position:absolute;max-width:27%;min-width:18%;padding:.65em .9em;border:1px solid;border-radius:1em;background:#10162edc;backdrop-filter:blur(8px);font-size:clamp(13px,2cqh,22px);line-height:1.65;white-space:pre-wrap;text-align:left;pointer-events:auto}
+.dialogue-bubble-doria{left:22%;bottom:48%;border-color:#83eaff;color:#d7f8ff}
+.dialogue-bubble-lubu{right:22%;bottom:48%;border-color:#ffe0a2;color:#fff1d0}
+@container (aspect-ratio < 1){.dialogue-hotspot{bottom:26%;width:28%;height:19%}.dialogue-doria{left:9%}.dialogue-lubu{right:9%}.dialogue-bubble{max-width:42%;font-size:clamp(12px,3.1cqw,19px)}.dialogue-bubble-doria{left:4%;bottom:46%}.dialogue-bubble-lubu{right:4%;bottom:46%}}

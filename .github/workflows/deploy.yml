@@ -1,0 +1,62 @@
+name: 粉金雪夜 · 仅手动发布版本1
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: 已审核的版本1完整提交 SHA
+        required: true
+        type: string
+      public_assets_confirmed:
+        description: 已确认音乐、图片、人物模型、徽章、文案等均可公开，并同意本次发布
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winter-v1-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/feature/romantic' &&
+      github.repository != 'zwxll/galaxy-christmas-tree' &&
+      github.repository == vars.WINTER_V1_REPOSITORY &&
+      github.sha == inputs.reviewed_commit &&
+      inputs.public_assets_confirmed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: 构建并检查发布素材
+        run: npm run build
+        env:
+          WINTER_PAGES: '1'
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

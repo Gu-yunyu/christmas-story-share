@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-24T16:52:00.090Z",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "deviceScaleFactor": 1,
+  "rounds": 4,
+  "duration": 3,
+  "scenes": [
+    {
+      "id": "tree",
+      "time": 16
+    },
+    {
+      "id": "approach",
+      "time": 33.4
+    },
+    {
+      "id": "ending",
+      "time": 150
+    }
+  ],
+  "browsers": {
+    "before": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "framebuffer": [
+        1366,
+        768
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "antialias": true,
+      "duration": 197.381067,
+      "rate": 1,
+      "paused": true,
+      "meshes": [],
+      "htmlSha256": "8fa79cb84f23cb84a54edf4bb832ba19885706d61d65bc979f87903549e89e43"
+    },
+    "after": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "framebuffer": [
+        1366,
+        768
+      ],
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "antialias": true,
+      "duration": 197.381067,
+      "rate": 1,
+      "paused": true,
+      "meshes": [
+        "doria.glb",
+        "lubu.glb"
+      ],
+      "htmlSha256": "cb78727ef7dca1b29cda8c421629ad385ca95c96922d688b6c7c8cfa1ea11d88"
+    }
+  },
+  "samples": [
+    {
+      "scene": "tree",
+      "from": 16.012666,
+      "to": 19.004479,
+      "frames": 533,
+      "elapsed": 2.9962999999999993,
+      "fps": 177.8860594733505,
+      "p50": 5.599999999998545,
+      "p95": 6.200000000000728,
+      "worst": 6.700000000000728,
+      "above16ms": 0,
+      "version": "before",
+      "round": 1
+    },
+    {
+      "scene": "approach",
+      "from": 33.413526,
+      "to": 36.403439,
+      "frames": 532,
+      "elapsed": 2.9956000000000023,
+      "fps": 177.59380424622768,
+      "p50": 5.599999999998545,
+      "p95": 6.200000000000728,
+      "worst": 11.399999999997817,
+      "above16ms": 0,
+      "version": "before",
+      "round": 1
+    },
+    {
+      "scene": "ending",
+      "from": 150.012863,
+      "to": 153.004078,
+      "frames": 529,
+      "elapsed": 2.9962999999999993,
+      "fps": 176.5510796649201,
+      "p50": 5.69999999999709,
+      "p95": 6.200000000000728,
+      "worst": 6.600000000002183,
+      "above16ms": 0,
+      "version": "before",
+      "round": 1
+    },
+    {
+      "scene": "tree",
+      "from": 16.009282,
+      "to": 19.006374,
+      "frames": 534,
+      "elapsed": 3.0032000000000005,
+      "fps": 177.81033564198185,
+      "p50": 5.599999999998545,
+      "p95": 6.19999999999709,
+      "worst": 6.700000000000728,
+      "above16ms": 0,
+      "version": "after",
+      "round": 1
+    },
+    {
+      "scene": "approach",
+      "from": 33.411883,
+      "to": 36.404176,
+      "frames": 528,
+      "elapsed": 2.9973999999999976,
+      "fps": 176.1526656435579,
+      "p50": 5.700000000000728,
+      "p95": 6.100000000002183,
+      "worst": 6.700000000000728,
+      "above16ms": 0,
+      "version": "after",
+      "round": 1
+    },
+    {
+      "scene": "ending",
+      "from": 150.014169,
+      "to": 153.006219,
+      "frames": 529,
+      "elapsed": 2.9965,
+      "fps": 176.53929584515268,
+      "p50": 5.69999999999709,
+      "p95": 6.19999999999709,
+      "worst": 6.700000000004366,
+      "above16ms": 0,
+      "version": "after",
+      "round": 1
+    },
+    {
+      "scene": "tree",
+      "from": 16.014815,
+      "to": 19.005456,
+      "frames": 535,
+      "elapsed": 2.996699999999997,
+      "fps": 178.52971602095656,
+      "p50": 5.599999999998545,
+      "p95": 6.100000000005821,
+      "worst": 6.69999999999709,
+      "above16ms": 0,
+      "version": "after",
+      "round": 2
+    },
+    {
+      "scene": "approach",
+      "from": 33.411692,
+      "to": 36.404653,
+      "frames": 532,
+      "elapsed": 2.997,
+      "fps": 177.51084417751085,
+      "p50": 5.599999999998545,
+      "p95": 6.19999999999709,
+      "worst": 6.600000000005821,
+      "above16ms": 0,
+      "version": "after",
+      "round": 2
+    },
+    {
+      "scene": "ending",
+      "from": 150.012794,
+      "to": 153.00582,
+      "frames": 528,
+      "elapsed": 2.9984000000000015,
+      "fps": 176.0939167556029,
+      "p50": 5.69999999999709,
+      "p95": 6.200000000004366,
+      "worst": 6.700000000004366,
+      "above16ms": 0,
+      "version": "after",
+      "round": 2
+    },
+    {
+      "scene": "tree",
+      "from": 16.011495,
+      "to": 19.007025,
+      "frames": 530,
+      "elapsed": 3.0009000000000015,
+      "fps": 176.613682561898,
+      "p50": 5.69999999999709,
+      "p95": 6.100000000005821,
+      "worst": 6.80000000000291,
+      "above16ms": 0,
+      "version": "before",
+      "round": 2
+    },
+    {
+      "scene": "approach",
+      "from": 33.410668,
+      "to": 36.408039,
+      "frames": 535,
+      "elapsed": 3.0045999999999986,
+      "fps": 178.06030752845646,
+      "p50": 5.599999999998545,
+      "p95": 6.19999999999709,
+      "worst": 7.099999999998545,
+      "above16ms": 0,
+      "version": "before",
+      "round": 2
+    },
+    {
+      "scene": "ending",
+      "from": 150.009672,
+      "to": 153.005342,
+      "frames": 531,
+      "elapsed": 3.000300000000003,
+      "fps": 176.98230176982284,
+      "p50": 5.600000000005821,
+      "p95": 6.19999999999709,
+      "worst": 6.799999999995634,
+      "above16ms": 0,
+      "version": "before",
+      "round": 2
+    },
+    {
+      "scene": "tree",
+      "from": 16.012373,
+      "to": 19.00813,
+      "frames": 534,
+      "elapsed": 3.0010999999999983,
+      "fps": 177.93475725567302,
+      "p50": 5.599999999998545,
+      "p95": 6.100000000005821,
+      "worst": 6.600000000005821,
+      "above16ms": 0,
+      "version": "before",
+      "round": 3
+    },
+    {
+      "scene": "approach",
+      "from": 33.41426,
+      "to": 36.40548,
+      "frames": 533,
+      "elapsed": 2.996100000000006,
+      "fps": 177.8979339808414,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.80000000000291,
+      "above16ms": 0,
+      "version": "before",
+      "round": 3
+    },
+    {
+      "scene": "ending",
+      "from": 150.013128,
+      "to": 153.006517,
+      "frames": 531,
+      "elapsed": 2.9975,
+      "fps": 177.14762301918265,
+      "p50": 5.600000000005821,
+      "p95": 6.19999999999709,
+      "worst": 6.69999999999709,
+      "above16ms": 0,
+      "version": "before",
+      "round": 3
+    },
+    {
+      "scene": "tree",
+      "from": 16.015255,
+      "to": 19.007369,
+      "frames": 532,
+      "elapsed": 2.998,
+      "fps": 177.45163442294862,
+      "p50": 5.600000000005821,
+      "p95": 6.19999999999709,
+      "worst": 6.599999999991269,
+      "above16ms": 0,
+      "version": "after",
+      "round": 3
+    },
+    {
+      "scene": "approach",
+      "from": 33.412034,
+      "to": 36.405474,
+      "frames": 532,
+      "elapsed": 2.998600000000006,
+      "fps": 177.41612752617854,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.69999999999709,
+      "above16ms": 0,
+      "version": "after",
+      "round": 3
+    },
+    {
+      "scene": "ending",
+      "from": 150.011891,
+      "to": 153.00645,
+      "frames": 532,
+      "elapsed": 2.9997999999999885,
+      "fps": 177.34515634375694,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.69999999999709,
+      "above16ms": 0,
+      "version": "after",
+      "round": 3
+    },
+    {
+      "scene": "tree",
+      "from": 16.014037,
+      "to": 19.004881,
+      "frames": 536,
+      "elapsed": 2.9968999999999943,
+      "fps": 178.85147986252494,
+      "p50": 5.599999999991269,
+      "p95": 6.100000000005821,
+      "worst": 6.600000000005821,
+      "above16ms": 0,
+      "version": "after",
+      "round": 4
+    },
+    {
+      "scene": "approach",
+      "from": 33.409988,
+      "to": 36.405514,
+      "frames": 534,
+      "elapsed": 2.999899999999994,
+      "fps": 178.00593353111805,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 7.100000000005821,
+      "above16ms": 0,
+      "version": "after",
+      "round": 4
+    },
+    {
+      "scene": "ending",
+      "from": 150.012137,
+      "to": 153.009172,
+      "frames": 534,
+      "elapsed": 3.0007999999999884,
+      "fps": 177.9525459877373,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.599999999991269,
+      "above16ms": 0,
+      "version": "after",
+      "round": 4
+    },
+    {
+      "scene": "tree",
+      "from": 16.010533,
+      "to": 19.008087,
+      "frames": 534,
+      "elapsed": 3.002399999999994,
+      "fps": 177.85771382893722,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.80000000000291,
+      "above16ms": 0,
+      "version": "before",
+      "round": 4
+    },
+    {
+      "scene": "approach",
+      "from": 33.415515,
+      "to": 36.405888,
+      "frames": 533,
+      "elapsed": 2.996100000000006,
+      "fps": 177.8979339808414,
+      "p50": 5.600000000005821,
+      "p95": 6.100000000005821,
+      "worst": 6.80000000000291,
+      "above16ms": 0,
+      "version": "before",
+      "round": 4
+    },
+    {
+      "scene": "ending",
+      "from": 150.006054,
+      "to": 153.008592,
+      "frames": 534,
+      "elapsed": 3.003899999999994,
+      "fps": 177.76890042944208,
+      "p50": 5.600000000005821,
+      "p95": 6.19999999999709,
+      "worst": 6.7999999999883585,
+      "above16ms": 0,
+      "version": "before",
+      "round": 4
+    }
+  ],
+  "errors": [],
+  "summaries": {
+    "tree": {
+      "before": {
+        "frames": 2131,
+        "seconds": 12.000699999999995,
+        "fps": 177.572974909797
+      },
+      "after": {
+        "frames": 2137,
+        "seconds": 11.994799999999993,
+        "fps": 178.16053623236746
+      },
+      "percentDrop": -0.3308844281450618
+    },
+    "approach": {
+      "before": {
+        "frames": 2133,
+        "seconds": 11.992400000000012,
+        "fps": 177.86264634268352
+      },
+      "after": {
+        "frames": 2126,
+        "seconds": 11.992899999999995,
+        "fps": 177.2715523351317
+      },
+      "percentDrop": 0.33233172884034046
+    },
+    "ending": {
+      "before": {
+        "frames": 2125,
+        "seconds": 11.997999999999998,
+        "fps": 177.1128521420237
+      },
+      "after": {
+        "frames": 2123,
+        "seconds": 11.995499999999979,
+        "fps": 176.98303530490634
+      },
+      "percentDrop": 0.07329611349338183
+    },
+    "overall": {
+      "before": {
+        "frames": 6389,
+        "seconds": 35.9911,
+        "fps": 177.51610814895903
+      },
+      "after": {
+        "frames": 6386,
+        "seconds": 35.983199999999975,
+        "fps": 177.4717090197649
+      },
+      "percentDrop": 0.025011324131152257
+    }
+  },
+  "warnings": [],
+  "version": "159.0.8154.113"
+}

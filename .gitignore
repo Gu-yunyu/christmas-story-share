@@ -1,0 +1,13 @@
+node_modules/
+dist/
+package-lock.json
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+.work/
+public/music/*.mp3
+public/private/
+__pycache__/

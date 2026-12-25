@@ -1,0 +1,188 @@
+import {chromium} from 'playwright-core';
+import {existsSync,mkdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+
+const site=process.env.PREVIEW||'http://127.0.0.1:5176/';
+assert.ok(['localhost','127.0.0.1'].includes(new URL(site).hostname),'仅在本机使用模拟麦克风');
+const model=process.env.KWS_MODEL||'.work/voice-build/src/model/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile';
+const input=resolve(model,'test_wavs/4.wav');
+assert.ok(existsSync(input),'请先解压官方模型测试样本');
+mkdirSync('.work',{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:[
+  '--mute-audio','--use-fake-device-for-media-stream','--use-file-for-fake-audio-capture='+input,
+]});
+try {
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,
+    isMobile:true,hasTouch:true,permissions:['microphone']});
+  const errors=[];
+  const page=await context.newPage();
+  page.setDefaultTimeout(18000);
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',msg=>{if(msg.type()==='error')console.log('console',msg.text())});
+  page.on('request',r=>{if(!r.url().startsWith(site)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))errors.push(r.url())});
+  await page.addInitScript(()=>{
+    const limited=sessionStorage.getItem('test-low-memory')==='1';
+    Object.defineProperty(navigator,'deviceMemory',{value:limited?2:4});
+    if(limited)Object.defineProperty(window,'Worker',{value:undefined});
+    const media=navigator.mediaDevices;
+    const request=media.getUserMedia.bind(media);
+    window.tracks=[];
+    media.getUserMedia=async options=>{
+      const stream=await request(options);
+      window.tracks.push(...stream.getTracks());
+      if(window.delayed)await new Promise(resolve=>window.grant=resolve);
+      return stream;
+    };
+  });
+  const session=await context.newCDPSession(page);
+  const visible=selector=>page.waitForSelector(selector,{state:'visible'});
+  const shot=name=>page.screenshot({path:'.work/voice-'+name+'.jpg',quality:88});
+  const click=selector=>page.locator(selector).click();
+  const frame=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+  async function hold(kind='long'){
+    await visible('#voice-star');
+    await frame();
+    const box=await page.locator('#voice-star').boundingBox();
+    const x=box.x+box.width/2,y=box.y+box.height/2;
+    assert.ok(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id==='voice-star',[x,y]));
+    const send=(type,points)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+    await send('touchStart',[{x,y}]);
+    if(kind==='move')await send('touchMove',[{x:x+28,y}]);
+    await page.waitForTimeout(kind==='short'?360:2150);
+    await send('touchEnd',[]);
+    if(kind==='long')await visible('#voice-night');
+    else assert.equal(await page.locator('#voice-night').isVisible(),false);
+  }
+  async function clean(muted=true) {
+    const state=await page.evaluate(()=>({volume:song.volume,muted:song.muted,live:tracks.filter(t=>t.readyState!=='ended').length}));
+    assert.deepEqual(state,{volume:.7,muted,live:0});
+  }
+  await page.goto(site);
+  await visible('#begin:enabled');
+  assert.equal(await page.locator('#voice-star').isVisible(),false);
+  await click('#settings');
+  await page.waitForFunction(()=>[...document.querySelectorAll('.gift-settings-voice-status')].some(s=>s.textContent.includes('离线就绪')));
+  await page.locator('[name=voice-name]').fill('星辰');
+  await page.locator('[name=voice-secret]').fill('冬夜星光');
+  await page.locator('[name=voice-letter]').fill('愿你平安。\n\n星河正好。');
+  await page.locator('.gift-settings-voice-cue input[type=text]').first().fill('蒋友伯');
+  await click('.gift-settings-save');
+  await page.waitForFunction(()=>document.querySelector('.gift-settings-status').textContent.startsWith('已保存'));
+  await page.waitForFunction(()=>document.querySelector('.gift-settings-voice-status').textContent.includes('已载入'));
+  await page.locator('.gift-settings-voice-cues').scrollIntoViewIfNeeded();
+  await shot('settings');
+  await click('.gift-settings-close');
+  await context.setOffline(true);
+  await page.reload();
+  await visible('#begin:enabled');
+  await click('#begin');
+  await page.evaluate(()=>{song.currentTime=179.5;song.volume=.7});
+  await visible('#voice-star');
+  await shot('portrait');
+  await hold('short');
+  await hold('move');
+  // A denied or unavailable model may finish after the permission prompt. The
+  // later close/cleanup assertion is the authoritative microphone release.
+  await hold();
+  await visible('#voice-night[data-state=listening]');
+  assert.ok(await page.evaluate(()=>song.volume<.12&&!song.muted));
+  await page.waitForTimeout(550);
+  await shot('listening');
+  await page.waitForFunction(()=>document.querySelector('#voice-night').dataset.effect==='fireworks',null,{timeout:11000});
+  await clean(false);
+  await page.waitForTimeout(2200);
+  await shot('matched');
+  await visible('#voice-star');
+  console.log('离线模拟麦克风、真实中文关键词命中、自动返回成功');
+  await click('#audio');
+  await click('#rotate');
+  await frame();
+  await shot('rotated');
+  await hold();
+  await visible('#voice-night[data-state=listening]');
+  await click('#settings');
+  await clean();
+  await page.locator('.gift-settings-voice-cue input[type=text]').first().fill('圣诞快乐');
+  await page.locator('[aria-label=语音聆听时长]').fill('4');
+  await click('.gift-settings-save');
+  await page.waitForFunction(()=>document.querySelector('.gift-settings-status').textContent.startsWith('已保存'));
+  await click('.gift-settings-close');
+  await hold();
+  await visible('.voice-retry');
+  await clean();
+  await shot('choices');
+  assert.equal(await page.locator('.voice-choices button').count(),6);
+  await click('.voice-retry');
+  await visible('#voice-night[data-state=listening]');
+  await click('.voice-touch');
+  await clean();
+  await click('.voice-choices [data-effect=letter]');
+  await page.waitForTimeout(1700);
+  await shot('letter');
+  assert.equal(await page.locator('.voice-letter').textContent(),'愿你平安。\n\n星河正好。');
+  await click('.voice-close');
+  await click('#rotate');
+  await page.setViewportSize({width:844,height:390});
+  await frame();
+  await page.evaluate(()=>window.delayed=true);
+  await hold();
+  await page.waitForFunction(()=>window.grant);
+  await click('.voice-close');
+  await page.evaluate(()=>{window.delayed=false;window.grant()});
+  await frame();
+  await clean();
+  await hold();
+  await visible('#voice-night[data-state=listening]');
+  await page.waitForTimeout(600);
+  await shot('landscape');
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await clean();
+  await page.evaluate(()=>{
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await visible('#voice-star');
+  await click('#cap');await click('#aqr');await visible('#secret');
+  await hold();
+  await visible('#voice-night[data-state=listening]');
+  await click('#replay');
+  await clean();
+  assert.ok(await page.evaluate(()=>song.currentTime<2));
+  assert.equal(await page.locator('#voice-star').isVisible(),false);
+  assert.deepEqual(errors,[]);
+  console.log('长按与取消、横置、横屏、超时、重试、信件、迟到授权、后台、双星、重播通过');
+  await page.evaluate(()=>sessionStorage.setItem('test-low-memory','1'));
+  await page.reload();
+  await visible('#begin:enabled');
+  await click('#begin');
+  await page.evaluate(()=>{song.currentTime=179.5});
+  await visible('#voice-star');
+  await page.locator('#voice-star').focus();
+  await page.keyboard.down('Space');
+  await visible('.voice-choices');
+  await page.keyboard.up('Space');
+  assert.equal(await page.locator('.voice-retry').textContent(),'用语音开启');
+  await click('.voice-retry');
+  await page.locator('.voice-hint').filter({hasText:'模型暂时不可用'}).waitFor();
+  assert.equal(await page.evaluate(()=>tracks.filter(t=>t.kind==='audio'&&t.readyState!=='ended').length),0);
+  await click('.voice-choices [data-effect=portrait]');
+  await page.waitForTimeout(3850);
+  await shot('crystal');
+  await click('.voice-close');
+  await click('#settings');
+  await page.locator('[name=voice-enabled]').uncheck();
+  await click('.gift-settings-save');
+  await page.waitForFunction(()=>document.querySelector('.gift-settings-status').textContent.startsWith('已保存'));
+  await click('.gift-settings-close');
+  await frame();
+  assert.equal(await page.locator('#voice-star').isVisible(),false);
+  assert.ok(await page.locator('#replay').isVisible());
+  assert.deepEqual(errors,[]);
+  console.log('低内存点选、键盘长按、模型不可用、水晶球和总开关通过');
+}finally{
+  await browser.close();
+}

@@ -1,0 +1,110 @@
+.gift-settings-shell{position:absolute;inset:0;z-index:40;pointer-events:auto;font-family:Snow,"Songti SC",SimSun,serif;color:#fff4e3}
+.gift-settings-scrim{position:absolute;inset:0;width:100%;height:100%;background:#03081875;backdrop-filter:blur(3px);font-size:0}
+.gift-settings{position:absolute;inset:0 0 0 auto;margin:0;width:min(560px,100%);height:100%;max-height:100%;max-width:100%;padding:0;border:0;border-left:1px solid #e2c3a778;border-radius:0;box-shadow:-20px 0 65px #03040d77;background:linear-gradient(146deg,#17203cf8,#10152df8 58%,#21172af8);text-align:left;line-height:1.55;overflow:hidden;user-select:text;backdrop-filter:blur(22px)}
+.gift-settings[open]{display:flex;flex-direction:column;animation:gift-settings-enter .35s ease-out}
+.gift-settings *{box-sizing:border-box}
+.gift-settings button,.gift-settings input,.gift-settings textarea,.gift-settings select{font:inherit}
+.gift-settings button{color:#ffdc9f;min-height:40px;padding:8px 13px;border-radius:8px;line-height:1.4;letter-spacing:.035em}
+.gift-settings button:hover{background:#ffdfb512}
+.gift-settings button:disabled{opacity:.42;cursor:wait}
+.gift-settings button:focus-visible,.gift-settings input:focus-visible,.gift-settings textarea:focus-visible,.gift-settings select:focus-visible{outline:2px solid #f3c1b6;outline-offset:3px}
+.gift-settings-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 28px 20px;border-bottom:1px solid #d5bd9d29;flex:0 0 auto}
+.gift-settings .gift-settings-eyebrow{font-size:12px;letter-spacing:.18em;color:#d9aaad;margin:0 0 6px}
+.gift-settings h2{position:static;transform:none;white-space:normal;background:none;-webkit-text-fill-color:currentColor;padding:0;filter:none;color:#fff2df;font:400 27px/1.3 Snow,"Songti SC",SimSun,serif;letter-spacing:.1em;margin:0}
+.gift-settings .gift-settings-close{align-self:flex-start;border:1px solid #dec4a836;border-radius:50%;min-width:40px;line-height:1;font-family:Arial,sans-serif;font-size:26px;padding:4px}
+.gift-settings-body{flex:1 1 auto;min-height:0;padding:24px 28px 28px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b08a8566 transparent;scroll-behavior:smooth}
+.gift-settings .gift-settings-intro{font-size:13px;color:#c3bfce;line-height:1.85;margin:0 0 26px}
+.gift-settings-group+.gift-settings-group{border-top:1px solid #d5bd9d29;padding-top:25px;margin-top:27px}
+.gift-settings h3{font-size:18px;font-weight:400;letter-spacing:.1em;color:#f6ddd5;margin:0 0 11px}
+.gift-settings h4{font-size:15px;letter-spacing:.06em;font-weight:400;margin:0 0 13px;color:#ffdfb5}
+.gift-settings .gift-settings-help{font-size:12px;line-height:1.8;color:#ada9bd;margin:8px 0 13px}
+.gift-settings .gift-settings-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0}
+.gift-settings .gift-settings-secondary{border:1px solid #e2c3a750;background:#b9899820}
+.gift-settings .gift-settings-secondary:hover{background:#b989983b;border-color:#e2c3a780}
+.gift-settings .gift-settings-quiet{color:#c6bdcd;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c6bdcd55}
+.gift-settings .gift-settings-tones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:17px}
+.gift-settings .gift-settings-tone{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 5px 10px;border:1px solid #d3bb9d25;border-radius:11px;cursor:pointer;font-size:13px;position:relative;background:#121b31}
+.gift-settings .gift-settings-tone input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.gift-settings .gift-settings-tone-dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff5dc,var(--swatch) 44%,#4b344f);box-shadow:0 0 17px color-mix(in srgb,var(--swatch),transparent 82%)}
+.gift-settings .gift-settings-tone:has(input:checked){border-color:#f1bcac;background:#a86f8536;color:#ffdfcf;box-shadow:inset 0 0 0 1px #f1bcac45}
+.gift-settings .gift-settings-tone:has(input:focus-visible){outline:2px solid #f3c1b6;outline-offset:3px}
+.gift-settings .gift-settings-photo-stats{font:12px/1.8 system-ui,sans-serif;color:#c5bdcc;margin:15px 0}
+.gift-settings .gift-settings-album-mode{display:block;color:#ebc0b5;font-family:Snow,"Songti SC",SimSun,serif;margin-top:3px}
+.gift-settings .gift-settings-photos{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.gift-settings .gift-settings-empty{padding:27px 15px;border:1px dashed #b29aa45c;border-radius:11px;text-align:center;background:#171b323d;color:#eac8c7;font-size:14px;line-height:1.8}
+.gift-settings .gift-settings-empty p{font-size:12px;color:#aaa5ba;margin:9px 0 0}
+.gift-settings .gift-settings-voice-switch{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;color:#eee1e0;cursor:pointer}
+.gift-settings .gift-settings-voice-switch input{accent-color:#e9b5b4;width:18px;height:18px;margin:0;cursor:pointer}
+.gift-settings .gift-settings-voice-status{font-size:12px;line-height:1.75;padding:9px 12px;margin:12px 0;border-left:2px solid #e5c09280;background:#eac99a0b;color:#cfc7d4;overflow-wrap:anywhere}
+.gift-settings .gift-settings-voice-status.is-error{border-color:#e89198;color:#ffc7c8}
+.gift-settings .gift-settings-voice-cues{display:grid;gap:11px}
+.gift-settings .gift-settings-dialogues{display:grid;gap:11px}
+.gift-settings .gift-settings-dialogue{padding:11px;border:1px solid #e2c3a724;border-radius:9px;background:#0b122748}
+.gift-settings .gift-settings-share-preview{display:block;width:min(100%,360px);height:auto;margin:14px auto 0;border:1px solid #e2c3a778;border-radius:12px;box-shadow:0 16px 42px #03081888}
+.gift-settings .gift-settings-dialogue-title{display:flex;align-items:center;gap:5px;margin-bottom:8px;color:#ffdfb5}
+.gift-settings .gift-settings-voice-cue{display:grid;grid-template-columns:minmax(120px,1fr) minmax(110px,.8fr) auto auto;gap:8px;align-items:end;padding:10px 11px;border:1px solid #e2c3a724;border-radius:9px;background:#0b122748}
+.gift-settings .gift-settings-voice-cue .gift-settings-field{min-width:0;margin:0;font-size:11px}
+.gift-settings .gift-settings-voice-cue .gift-settings-voice-switch{padding:0 3px;min-height:39px;white-space:nowrap}
+.gift-settings .gift-settings-voice-cue .gift-settings-quiet{min-height:38px;padding:6px 7px;font-size:11px}
+.gift-settings .gift-photo{display:grid;grid-template-columns:91px 1fr;gap:13px;padding:12px;border:1px solid #e2c3a72d;border-radius:11px;background:#0b122776;transition:border-color .18s,opacity .18s}
+.gift-settings .gift-photo.is-dragging{opacity:.45}
+.gift-settings .gift-photo.is-drop-target{border-color:#ffd1c2;box-shadow:0 -3px 0 #ffd1c2}
+.gift-settings .gift-photo-image{width:91px;height:114px;object-fit:cover;border:1px solid #e8c6b144;border-radius:6px;align-self:start;margin-top:4px}
+.gift-settings .gift-photo-content{min-width:0}
+.gift-settings .gift-photo-title-row{display:flex;gap:5px;align-items:center;justify-content:space-between;min-width:0}
+.gift-settings .gift-photo-title{font:12px/1.6 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#e9dfdb}
+.gift-settings .gift-photo-order{display:flex;flex-shrink:0;gap:0}
+.gift-settings .gift-photo-order button{min-width:29px;min-height:31px;padding:4px;font:18px/1 system-ui,sans-serif}
+.gift-settings .gift-photo-order button:disabled{cursor:default}
+.gift-settings .gift-photo-uses{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0 10px;font-size:11px;color:#cfc5d2}
+.gift-settings .gift-photo-uses label{display:flex;align-items:center;gap:5px;cursor:pointer;min-height:27px}
+.gift-settings input[type=checkbox]{accent-color:#e9b5b4;width:15px;height:15px;margin:0;cursor:pointer}
+.gift-settings .gift-photo-caption,.gift-settings .gift-settings-field input:not([type=range]),.gift-settings .gift-settings-field textarea,.gift-settings .gift-settings-field select{display:block;width:100%;background:#080e2280;border:1px solid #c8b3a43f;border-radius:7px;color:#fff1e8;padding:9px 10px;line-height:1.55;font-size:13px;resize:vertical;min-height:39px}
+.gift-settings .gift-photo-caption{font-size:12px;min-height:57px}
+.gift-settings textarea::placeholder,.gift-settings input::placeholder{color:#878499}
+.gift-settings .gift-photo-tools{display:flex;gap:2px;margin:6px -9px -5px;flex-wrap:wrap}
+.gift-settings .gift-photo-tools button{font-size:12px;min-height:34px;padding:6px 9px}
+.gift-settings .gift-photo-tools .gift-photo-delete{margin-left:auto;color:#d1a7b3}
+.gift-settings .gift-settings-field{display:block;font-size:13px;color:#dbced3;margin:14px 0}
+.gift-settings .gift-settings-field>span{display:block;margin-bottom:7px}
+.gift-settings input[type=range]{width:100%;accent-color:#e9b5b4;cursor:pointer;min-height:30px;margin:0}
+.gift-settings .gift-settings-field select{color-scheme:dark;cursor:pointer}
+.gift-settings .gift-settings-crop{margin:18px 0;padding:16px;border:1px solid #f1bcac55;border-radius:11px;background:#3521394d}
+.gift-settings .gift-crop-preview{display:block;width:100%;max-height:250px;object-fit:contain;background:#080e22;border-radius:6px}
+.gift-settings .gift-settings-crop .gift-settings-field{margin:11px 0}
+.gift-settings .gift-settings-crop .gift-settings-actions{margin-bottom:0}
+.gift-settings .gift-settings-seek{display:flex;align-items:center;gap:15px}
+.gift-settings .gift-settings-seek output{font:12px/1.4 system-ui,sans-serif;white-space:nowrap;min-width:78px;text-align:right;color:#e8c6bc}
+.gift-settings .gift-settings-seek input{min-width:0}
+.gift-settings-footer{flex:0 0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:1px solid #e2c3a738;padding:17px 25px max(17px,env(safe-area-inset-bottom));background:#0b1128c9}
+.gift-settings .gift-settings-status{font-size:11px;line-height:1.75;color:#b9b1c5;min-height:38px;max-height:105px;overflow:auto;flex:1;margin:0}
+.gift-settings .gift-settings-status.is-error{color:#ffc0bf}
+.gift-settings .gift-settings-save{flex:0 0 auto;padding:11px 20px;min-height:44px;background:linear-gradient(115deg,#825062,#a86a76);border:1px solid #e6b6a4;color:#fff3dd;box-shadow:inset 0 0 16px #f1cbb31f}
+.gift-settings .gift-settings-save:hover{background:linear-gradient(115deg,#986075,#b97c87)}
+.gift-settings[aria-busy=true]{cursor:progress}
+.gift-settings[aria-busy=true] .gift-settings-body{pointer-events:none;opacity:.72}
+@keyframes gift-settings-enter{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
+@container (width < 560px){
+ .gift-settings .gift-settings-voice-cue{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .gift-settings .gift-settings-voice-cue .gift-settings-quiet{justify-self:end}
+ .gift-settings{width:100%;border-left:0}
+ .gift-settings-header{padding:19px 19px 16px}
+ .gift-settings-body{padding:20px 17px 24px}
+ .gift-settings-footer{padding-left:17px;padding-right:17px;gap:10px}
+ .gift-settings h2{font-size:25px}
+ .gift-settings .gift-photo{grid-template-columns:70px 1fr;gap:10px;padding:10px}
+ .gift-settings .gift-photo-image{width:70px;height:98px}
+ .gift-settings .gift-photo-uses{gap:4px 8px}
+ .gift-settings .gift-settings-tones{gap:6px}
+ .gift-settings .gift-settings-save{padding:10px 13px;font-size:13px}
+}
+@container (height < 470px) and (aspect-ratio >= 1){
+ .gift-settings{width:min(590px,88%)}
+ .gift-settings-header{padding:12px 22px 10px}
+ .gift-settings .gift-settings-eyebrow{display:none}
+ .gift-settings h2{font-size:23px}
+ .gift-settings-body{padding:16px 22px}
+ .gift-settings-footer{padding:10px 22px}
+ .gift-settings .gift-settings-status{min-height:25px}
+}
+@media (prefers-reduced-motion:reduce){.gift-settings[open]{animation:none}.gift-settings-body{scroll-behavior:auto}}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07112a">
+  <meta name="referrer" content="no-referrer">
+  <title>To Someone Special · 开启这场雪</title>
+  <link rel="manifest" href="./winter/voice/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./winter/voice/icon-192.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23da1532' stroke='%23ffdb87' d='M16 1L20 11 31 12 22 19 25 30 16 24 7 30 10 19 1 12 12 11Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/invitation.woff2" as="font" crossorigin>
+  <link rel="preload" href="./fonts/snow.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="./src/winter/winter.css">
+</head>
+<body>
+  <main id="winter">
+    <canvas id="fir" aria-label="粉金色灯火点亮湖畔的圣诞树"></canvas>
+    <canvas id="lights" aria-hidden="true"></canvas>
+    <canvas id="memories" aria-label="星光中的回忆"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+
+    <section id="invitation">
+      <h1 lang="en">To Someone Special</h1>
+      <p id="subtitle">想送你一份礼物，却不知道该用什么身份。</p>
+      <button class="invitationButton" id="begin" disabled>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><g id="flake"><path id="ray" d="M18 18V2m-5 5 5 5 5-5M15 3l3 3 3-3"/><use href="#ray" transform="rotate(60 18 18)"/><use href="#ray" transform="rotate(120 18 18)"/></g><use href="#flake" transform="rotate(180 18 18)"/></svg>
+        开启这场雪
+      </button>
+    </section>
+    <section id="ending" hidden>
+      <div id="ending-heading">
+        <span class="ending-badge">
+          <img src="./winter/running-club-badge.webp" alt="长跑俱乐部徽章" width="512" height="512" decoding="async" draggable="false">
+        </span>
+        <h2 lang="en"></h2>
+      </div>
+      <p id="message"></p><p id="signature"></p>
+      <button id="replay" hidden><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.3 6M4 4v7h7"/></svg>再看一次</button>
+      <button id="credits" aria-label="关于这个故事" title="关于这个故事"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6m-1 0h2M12 7v.6"/></svg></button>
+    </section>
+    <button class="zodiac" id="cap" aria-label="点亮左边的摩羯座" hidden></button>
+    <button class="zodiac" id="aqr" aria-label="点亮右边的水瓶座" hidden></button>
+    <button id="secret" hidden aria-live="polite"></button>
+    <button id="guide" title="藏在雪里的秘密" aria-label="藏在雪里的秘密" hidden>✦</button>
+    <nav aria-label="播放控制">
+      <button id="play" title="暂停" aria-label="暂停" hidden>
+        <svg viewBox="0 0 24 24"><path class="on" d="M8 5v14M16 5v14"/><path class="off" d="M7 4v16l12-8Z"/></svg>
+      </button>
+      <button id="audio" title="静音" aria-label="静音" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 10 5 5m-5 0 5-5"/></svg>
+      </button>
+      <button id="rotate" hidden>横屏</button>
+      <button id="fullscreen" title="全屏" aria-label="全屏" hidden>
+        <svg viewBox="0 0 24 24"><path class="on" d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/><path class="off" d="M3 9h5V4m8 0v5h5M3 15h5v5m8 0v-5h5"/></svg>
+      </button>
+      <button id="settings" title="设置" aria-label="设置" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.6 2.2-2 .9-2-.7-1.6 2.8 1.6 1.5-.2 2.2L2.5 13l1.6 2.8 2.1-.6 1.8 1.3.2 2.2h3.3l.7-2.1 2.1-.6 1.7 1.4 2.5-2.1-.9-2 .5-2.1 2-.9L21.5 7l-2.2-.2-1.5-1.7.4-2.1-3.1-1-1.2 1.9-2.2.2Z" transform="translate(1 1) scale(.91)"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </nav>
+    <dialog id="about">
+      <p>本作品改编自 <a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">Galaxy Christmas Tree</a></p>
+      <p>原作者抖音号 Vvxxx1223</p>
+      <p>星座数据源自 D3-Celestial</p>
+      <form method="dialog"><button>关闭</button></form>
+    </dialog>
+    <p id="notice" role="status" hidden></p>
+    <audio id="song" preload="auto" playsinline loop></audio>
+  </main>
+  <script type="module" src="./src/winter/start.js"></script>
+</body>
+</html>

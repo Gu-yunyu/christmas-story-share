@@ -1,0 +1,56 @@
+{
+  "sherpa-onnx-v1.13.8.tar.gz": [
+    "https://github.com/k2-fsa/sherpa-onnx/archive/refs/tags/v1.13.8.tar.gz",
+    "b0374cc56dbc186d442ae73d5de743bb092470b640c4c50ce7b029044c0c4fa8"
+  ],
+  "kws-zipformer-wenetspeech-mobile.tar.bz2": [
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile.tar.bz2",
+    "b812a043aef628a6915f89cb9a94e55f8e87e89ff904b516f822d7e0a3e6de2b"
+  ],
+  "deps/kaldi-native-fbank-1.22.3.tar.gz": [
+    "https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.22.3.tar.gz",
+    "9176cc66fc7ce1edf85cf355b06e320c57db6297df74277f575183468893cf61"
+  ],
+  "deps/kaldi-decoder-0.3.0.tar.gz": [
+    "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.3.0.tar.gz",
+    "b9f34cfb4fd3b1344100eead79ef4d37aa15962274b9e3056de345021f76a1b0"
+  ],
+  "deps/kaldifst-1.8.0.tar.gz": [
+    "https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.8.0.tar.gz",
+    "3f247b7e5a2409071202f5e2bc6200060f66728c0a3443c03923ad2723e040b3"
+  ],
+  "deps/openfst-1.8.5-2026-07-09.tar.gz": [
+    "https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-07-09.tar.gz",
+    "2ff712a32952fcb01d351121a6bc8ccf4fdc6b2aa06ce8df2b3095dedd518c0e"
+  ],
+  "deps/simple-sentencepiece-0.7.tar.gz": [
+    "https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz",
+    "1748a822060a35baa9f6609f84efc8eb54dc0e74b9ece3d82367b7119fdc75af"
+  ],
+  "deps/json-3.12.0.tar.gz": [
+    "https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz",
+    "4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187"
+  ],
+  "deps/eigen-5.0.1.tar.gz": [
+    "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz",
+    "e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec",
+    "45d2978172befa4902a36ff37ae1bc23aaa5aade2660a278aa84732b8979bec2"
+  ],
+  "deps/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip": [
+    "https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip",
+    "497103e664168ebe39580b757adbe616f6cf85a16572af581ca7bc42d0ab13fd",
+    "582f7c32889c488d5e4100759a419506a5c3260b740747d3d9031052ce320cb5"
+  ],
+  "deps/onnxruntime-wasm-static_lib-simd-1.28.2.zip": [
+    "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.28.2/onnxruntime-wasm-static_lib-simd-1.28.2.zip",
+    "88688849b67fed9ca0e9fb2bf92ce19a5def9e8c2c8c2df34eb235d25893232a"
+  ],
+  "ort-LICENSE": [
+    "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/LICENSE",
+    "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  ],
+  "ort-ThirdPartyNotices.txt": [
+    "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/ThirdPartyNotices.txt",
+    "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2"
+  ]
+}
