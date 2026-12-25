@@ -10,7 +10,7 @@
 node scripts/create-winter-snapshot.mjs .work/releases R001 path/to/R001-fixed-share.json
 ```
 
-静态版本会生成到 `.work/releases/R001/`，发布状态保持为本地。上传照片或修改文字后，使用新的编号生成另一份快照，旧版本不会被覆盖。当前没有公开部署。
+静态版本会生成到 `.work/releases/R001/`。当前公开版本是 [R001 粉金雪夜](https://gu-yunyu.github.io/christmas-story-share/R001/)。上传照片或修改文字后，使用新的编号生成另一份快照，旧版本不会被覆盖。
 
 下面保留原项目的介绍、作者和版权声明。
 
